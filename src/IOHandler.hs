@@ -99,9 +99,10 @@ userToCSVLine u = concat
     ]
 
 -- | Display a user in a formatted way
+-- Update the displayUser function in IOHandler.hs
 displayUser :: User -> IO ()
 displayUser u = do
-    putStrLn $ "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    putStrLn "----------------------------------------------------------------"
     putStrLn $ "User ID: " ++ userId u
     putStrLn $ "Age: " ++ show (age u) ++ " | Gender: " ++ gender u
     putStrLn $ "Education: " ++ show (educationLevel u)
@@ -120,8 +121,7 @@ displayUser u = do
             putStrLn $ "DTI Ratio: " ++ formatPercentage (debtToIncomeRatio u)
         Nothing -> putStrLn "No active loan"
     putStrLn $ "Risk Category: " ++ show (determineRiskCategory (debtToIncomeRatio u) (creditScore u))
-    putStrLn "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-
+    putStrLn "----------------------------------------------------------------"
 -- | Display multiple users with pagination
 displayUsers :: [User] -> IO ()
 displayUsers users = do
