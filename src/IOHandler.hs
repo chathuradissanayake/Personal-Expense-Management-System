@@ -122,6 +122,7 @@ displayUser u = do
         Nothing -> putStrLn "No active loan"
     putStrLn $ "Risk Category: " ++ show (determineRiskCategory (debtToIncomeRatio u) (creditScore u))
     putStrLn "----------------------------------------------------------------"
+    
 -- | Display multiple users with pagination
 displayUsers :: [User] -> IO ()
 displayUsers users = do
