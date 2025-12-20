@@ -14,13 +14,13 @@ import Control.Monad (when, unless)
 
 main :: IO ()
 main = do
-    putStrLn "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    putStrLn "================================================================"
     putStrLn "     PERSONAL EXPENSE MANAGEMENT SYSTEM (Haskell FP)"
-    putStrLn "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    putStrLn "================================================================"
     putStrLn ""
     
     -- Load data
-    users <- loadUsers "data/synthetic_personal_finance_dataset.csv"
+    users <- loadUsers "../data/synthetic_personal_finance_dataset.csv"
     
     if null users
         then putStrLn "No data loaded. Exiting..."
@@ -32,20 +32,20 @@ main = do
 
 mainMenu :: [User] -> IO ()
 mainMenu users = do
-    putStrLn "\n╔════════════════════════════════════════════════════════════╗"
-    putStrLn "║                       MAIN MENU                            ║"
-    putStrLn "╠════════════════════════════════════════════════════════════╣"
-    putStrLn "║  1. View Dataset Statistics                                ║"
-    putStrLn "║  2. Filter & Search Users                                  ║"
-    putStrLn "║  3. Financial Analysis Reports                             ║"
-    putStrLn "║  4. Loan Analysis                                          ║"
-    putStrLn "║  5. User Recommendations                                   ║"
-    putStrLn "║  6. Regional Comparison                                    ║"
-    putStrLn "║  7. Risk Assessment                                        ║"
-    putStrLn "║  8. Export Filtered Data                                   ║"
-    putStrLn "║  9. Advanced Queries                                       ║"
-    putStrLn "║  0. Exit                                                   ║"
-    putStrLn "╚════════════════════════════════════════════════════════════╝"
+    putStrLn "\n================================================================"
+    putStrLn "                       MAIN MENU                                "
+    putStrLn "================================================================"
+    putStrLn "  1. View Dataset Statistics                                    "
+    putStrLn "  2. Filter & Search Users                                      "
+    putStrLn "  3. Financial Analysis Reports                                 "
+    putStrLn "  4. Loan Analysis                                              "
+    putStrLn "  5. User Recommendations                                       "
+    putStrLn "  6. Regional Comparison                                        "
+    putStrLn "  7. Risk Assessment                                            "
+    putStrLn "  8. Export Filtered Data                                       "
+    putStrLn "  9. Advanced Queries                                           "
+    putStrLn "  0. Exit                                                       "
+    putStrLn "================================================================"
     putStr "\nEnter your choice: "
     hFlush stdout
     
@@ -76,24 +76,24 @@ viewStatistics :: [User] -> IO ()
 viewStatistics users = do
     let summary = generateFinancialSummary users
     
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     putStrLn "                    DATASET STATISTICS"
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     putStrLn $ "Total Users:              " ++ show (totalUsers summary)
     putStrLn $ "Users with Loans:         " ++ show (usersWithLoans summary)
     putStrLn $ "Users without Loans:      " ++ show (totalUsers summary - usersWithLoans summary)
     putStrLn ""
     putStrLn "Financial Averages:"
-    putStrLn $ "  Average Monthly Income:   " ++ formatCurrency (avgIncome summary)      -- Changed
-    putStrLn $ "  Average Monthly Expenses: " ++ formatCurrency (avgExpenses summary)    -- Changed
-    putStrLn $ "  Average Savings:          " ++ formatCurrency (avgSavings summary)     -- Changed
-    putStrLn $ "  Average Credit Score:     " ++ show (round $ avgCreditScore summary)   -- Changed
+    putStrLn $ "  Average Monthly Income:   " ++ formatCurrency (avgIncome summary)
+    putStrLn $ "  Average Monthly Expenses: " ++ formatCurrency (avgExpenses summary)
+    putStrLn $ "  Average Savings:          " ++ formatCurrency (avgSavings summary)
+    putStrLn $ "  Average Credit Score:     " ++ show (round $ avgCreditScore summary)
     putStrLn ""
     putStrLn "Additional Metrics:"
     putStrLn $ "  Average DTI Ratio:        " ++ formatPercentage (averageDebtToIncomeRatio users)
     putStrLn $ "  Total Loan Amount:        " ++ formatCurrency (totalLoanAmount users)
     putStrLn $ "  Average Loan Amount:      " ++ formatCurrency (averageLoanAmount users)
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     
     waitForEnter
 
@@ -104,18 +104,18 @@ viewStatistics users = do
 
 filterMenu :: [User] -> IO ()
 filterMenu users = do
-    putStrLn "╔════════════════════════════════════════════════════════════╗"
-    putStrLn "║                   FILTER & SEARCH MENU                     ║"
-    putStrLn "╠════════════════════════════════════════════════════════════╣"
-    putStrLn "║  1. Filter by Income Range                                 ║"
-    putStrLn "║  2. Filter by Age Range                                    ║"
-    putStrLn "║  3. Filter by Region                                       ║"
-    putStrLn "║  4. Filter by Loan Status                                  ║"
-    putStrLn "║  5. Filter by Employment Status                            ║"
-    putStrLn "║  6. Search by User ID                                      ║"
-    putStrLn "║  7. Filter High Risk Users                                 ║"
-    putStrLn "║  0. Back to Main Menu                                      ║"
-    putStrLn "╚════════════════════════════════════════════════════════════╝"
+    putStrLn "================================================================"
+    putStrLn "                   FILTER & SEARCH MENU                         "
+    putStrLn "================================================================"
+    putStrLn "  1. Filter by Income Range                                     "
+    putStrLn "  2. Filter by Age Range                                        "
+    putStrLn "  3. Filter by Region                                           "
+    putStrLn "  4. Filter by Loan Status                                      "
+    putStrLn "  5. Filter by Employment Status                                "
+    putStrLn "  6. Search by User ID                                          "
+    putStrLn "  7. Filter High Risk Users                                     "
+    putStrLn "  0. Back to Main Menu                                          "
+    putStrLn "================================================================"
     putStr "\nEnter your choice: "
     hFlush stdout
     
@@ -253,16 +253,16 @@ filterHighRiskMenu users = do
 
 financialAnalysisMenu :: [User] -> IO ()
 financialAnalysisMenu users = do
-    putStrLn "╔════════════════════════════════════════════════════════════╗"
-    putStrLn "║                FINANCIAL ANALYSIS REPORTS                  ║"
-    putStrLn "╠════════════════════════════════════════════════════════════╣"
-    putStrLn "║  1. Age Group Analysis                                     ║"
-    putStrLn "║  2. Employment Status Analysis                             ║"
-    putStrLn "║  3. Education Level Analysis                               ║"
-    putStrLn "║  4. Top Earners                                            ║"
-    putStrLn "║  5. Top Savers                                             ║"
-    putStrLn "║  0. Back to Main Menu                                      ║"
-    putStrLn "╚════════════════════════════════════════════════════════════╝"
+    putStrLn "================================================================"
+    putStrLn "                FINANCIAL ANALYSIS REPORTS                      "
+    putStrLn "================================================================"
+    putStrLn "  1. Age Group Analysis                                         "
+    putStrLn "  2. Employment Status Analysis                                 "
+    putStrLn "  3. Education Level Analysis                                   "
+    putStrLn "  4. Top Earners                                                "
+    putStrLn "  5. Top Savers                                                 "
+    putStrLn "  0. Back to Main Menu                                          "
+    putStrLn "================================================================"
     putStr "\nEnter your choice: "
     hFlush stdout
     
@@ -284,27 +284,27 @@ financialAnalysisMenu users = do
 ageGroupAnalysis :: [User] -> IO ()
 ageGroupAnalysis users = do
     let stats = ageGroupStats users
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     putStrLn "                   AGE GROUP ANALYSIS"
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     mapM_ displayAgeGroupStat stats
     waitForEnter
     where
         displayAgeGroupStat (ageGrp, summary) = do
             putStrLn $ "\nAge Group: " ++ ageGrp
             putStrLn $ "  Total Users:        " ++ show (totalUsers summary)
-            putStrLn $ "  Avg Income:         " ++ formatCurrency (avgIncome summary)      -- Changed
-            putStrLn $ "  Avg Expenses:       " ++ formatCurrency (avgExpenses summary)    -- Changed
-            putStrLn $ "  Avg Savings:        " ++ formatCurrency (avgSavings summary)     -- Changed
-            putStrLn $ "  Avg Credit Score:   " ++ show (round $ avgCreditScore summary)   -- Changed
+            putStrLn $ "  Avg Income:         " ++ formatCurrency (avgIncome summary)
+            putStrLn $ "  Avg Expenses:       " ++ formatCurrency (avgExpenses summary)
+            putStrLn $ "  Avg Savings:        " ++ formatCurrency (avgSavings summary)
+            putStrLn $ "  Avg Credit Score:   " ++ show (round $ avgCreditScore summary)
             putStrLn $ "  Users with Loans:   " ++ show (usersWithLoans summary)
 
 employmentAnalysis :: [User] -> IO ()
 employmentAnalysis users = do
     let grouped = groupByEmployment users
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     putStrLn "              EMPLOYMENT STATUS ANALYSIS"
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     mapM_ displayEmploymentStat grouped
     waitForEnter
     where
@@ -312,17 +312,16 @@ employmentAnalysis users = do
             let summary = generateFinancialSummary userList
             putStrLn $ "\nEmployment Status: " ++ show status
             putStrLn $ "  Total Users:        " ++ show (totalUsers summary)
-            putStrLn $ "  Avg Income:         " ++ formatCurrency (avgIncome summary)      -- Changed
-            putStrLn $ "  Avg Expenses:       " ++ formatCurrency (avgExpenses summary)    -- Changed
-            putStrLn $ "  Avg Savings:        " ++ formatCurrency (avgSavings summary)     -- Changed
-
+            putStrLn $ "  Avg Income:         " ++ formatCurrency (avgIncome summary)
+            putStrLn $ "  Avg Expenses:       " ++ formatCurrency (avgExpenses summary)
+            putStrLn $ "  Avg Savings:        " ++ formatCurrency (avgSavings summary)
 
 educationAnalysis :: [User] -> IO ()
 educationAnalysis users = do
     let grouped = groupByEducation users
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     putStrLn "                EDUCATION LEVEL ANALYSIS"
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     mapM_ displayEducationStat grouped
     waitForEnter
     where
@@ -330,23 +329,23 @@ educationAnalysis users = do
             let summary = generateFinancialSummary userList
             putStrLn $ "\nEducation Level: " ++ show eduLevel
             putStrLn $ "  Total Users:        " ++ show (totalUsers summary)
-            putStrLn $ "  Avg Income:         " ++ formatCurrency (avgIncome summary)      -- Changed
-            putStrLn $ "  Avg Credit Score:   " ++ show (round $ avgCreditScore summary)   -- Changed
+            putStrLn $ "  Avg Income:         " ++ formatCurrency (avgIncome summary)
+            putStrLn $ "  Avg Credit Score:   " ++ show (round $ avgCreditScore summary)
 
 topEarnersAnalysis :: [User] -> IO ()
 topEarnersAnalysis users = do
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     putStrLn "                     TOP 10 EARNERS"
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     let topEarners = topUsersByIncome 10 users
     displayUsers topEarners
     waitForEnter
 
 topSaversAnalysis :: [User] -> IO ()
 topSaversAnalysis users = do
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     putStrLn "                     TOP 10 SAVERS"
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     let topSavers = topUsersBySavings 10 users
     displayUsers topSavers
     waitForEnter
@@ -358,15 +357,15 @@ topSaversAnalysis users = do
 
 loanAnalysisMenu :: [User] -> IO ()
 loanAnalysisMenu users = do
-    putStrLn "╔════════════════════════════════════════════════════════════╗"
-    putStrLn "║                      LOAN ANALYSIS                         ║"
-    putStrLn "╠════════════════════════════════════════════════════════════╣"
-    putStrLn "║  1. Loan Type Distribution                                 ║"
-    putStrLn "║  2. Average Interest Rates by Loan Type                    ║"
-    putStrLn "║  3. High Debt-to-Income Users                              ║"
-    putStrLn "║  4. Loan Summary Statistics                                ║"
-    putStrLn "║  0. Back to Main Menu                                      ║"
-    putStrLn "╚════════════════════════════════════════════════════════════╝"
+    putStrLn "================================================================"
+    putStrLn "                      LOAN ANALYSIS                             "
+    putStrLn "================================================================"
+    putStrLn "  1. Loan Type Distribution                                     "
+    putStrLn "  2. Average Interest Rates by Loan Type                        "
+    putStrLn "  3. High Debt-to-Income Users                                  "
+    putStrLn "  4. Loan Summary Statistics                                    "
+    putStrLn "  0. Back to Main Menu                                          "
+    putStrLn "================================================================"
     putStr "\nEnter your choice: "
     hFlush stdout
     
@@ -387,44 +386,44 @@ loanAnalysisMenu users = do
 loanTypeDistributionReport :: [User] -> IO ()
 loanTypeDistributionReport users = do
     let distribution = loanTypeDistribution users
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     putStrLn "                LOAN TYPE DISTRIBUTION"
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     mapM_ (\(lt, count) -> putStrLn $ show lt ++ ": " ++ show count ++ " users") distribution
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     waitForEnter
 
 interestRateReport :: [User] -> IO ()
 interestRateReport users = do
     let rates = averageInterestByLoanType users
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     putStrLn "          AVERAGE INTEREST RATES BY LOAN TYPE"
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     mapM_ (\(lt, rate) -> putStrLn $ show lt ++ ": " ++ show (roundToN 2 rate) ++ "%") rates
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     waitForEnter
 
 highDebtReport :: [User] -> IO ()
 highDebtReport users = do
     let highDebt = filterHighDebtUsers 0.4 users
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     putStrLn "         USERS WITH HIGH DEBT-TO-INCOME RATIO (>40%)"
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     putStrLn $ "Total: " ++ show (length highDebt) ++ " users"
     displayUsers highDebt
     waitForEnter
 
 loanSummaryReport :: [User] -> IO ()
 loanSummaryReport users = do
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     putStrLn "                   LOAN SUMMARY STATISTICS"
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     putStrLn $ "Total Loan Amount:        " ++ formatCurrency (totalLoanAmount users)
     putStrLn $ "Average Loan Amount:      " ++ formatCurrency (averageLoanAmount users)
     putStrLn $ "Users with Loans:         " ++ show (countUsersWithLoans users)
     putStrLn $ "Users without Loans:      " ++ show (length users - countUsersWithLoans users)
     putStrLn $ "Average DTI Ratio:        " ++ formatPercentage (averageDebtToIncomeRatio users)
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     waitForEnter
 
 
@@ -440,9 +439,9 @@ recommendationMenu users = do
     
     case findUserById userId' users of
         Just user -> do
-            putStrLn "\n═══════════════════════════════════════════════════════════════"
+            putStrLn "\n================================================================"
             putStrLn "                  PERSONALIZED RECOMMENDATIONS"
-            putStrLn "═══════════════════════════════════════════════════════════════"
+            putStrLn "================================================================"
             displayUser user
             putStrLn "\n--- RECOMMENDATIONS ---"
             putStrLn $ "Savings Target: " ++ formatCurrency (recommendSavingsTarget user)
@@ -453,7 +452,7 @@ recommendationMenu users = do
             putStrLn "\n--- COMPARISONS ---"
             putStrLn $ compareToRegionalAverage user users
             putStrLn $ compareToAgeGroupAverage user users
-            putStrLn "═══════════════════════════════════════════════════════════════"
+            putStrLn "================================================================"
         Nothing -> putStrLn "User not found."
     
     waitForEnter
@@ -466,19 +465,19 @@ recommendationMenu users = do
 regionalComparisonMenu :: [User] -> IO ()
 regionalComparisonMenu users = do
     let stats = regionalStats users
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     putStrLn "                    REGIONAL COMPARISON"
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     mapM_ displayRegionalStat stats
     waitForEnter
     where
         displayRegionalStat (reg, summary) = do
             putStrLn $ "\nRegion: " ++ show reg
             putStrLn $ "  Total Users:        " ++ show (totalUsers summary)
-            putStrLn $ "  Avg Income:         " ++ formatCurrency (avgIncome summary)      -- Changed
-            putStrLn $ "  Avg Expenses:       " ++ formatCurrency (avgExpenses summary)    -- Changed
-            putStrLn $ "  Avg Savings:        " ++ formatCurrency (avgSavings summary)     -- Changed
-            putStrLn $ "  Avg Credit Score:   " ++ show (round $ avgCreditScore summary)   -- Changed
+            putStrLn $ "  Avg Income:         " ++ formatCurrency (avgIncome summary)
+            putStrLn $ "  Avg Expenses:       " ++ formatCurrency (avgExpenses summary)
+            putStrLn $ "  Avg Savings:        " ++ formatCurrency (avgSavings summary)
+            putStrLn $ "  Avg Credit Score:   " ++ show (round $ avgCreditScore summary)
             putStrLn $ "  Users with Loans:   " ++ show (usersWithLoans summary)
 
 
@@ -489,9 +488,9 @@ regionalComparisonMenu users = do
 riskAssessmentMenu :: [User] -> IO ()
 riskAssessmentMenu users = do
     let grouped = groupByRisk users
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     putStrLn "                     RISK ASSESSMENT"
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     mapM_ displayRiskCategory grouped
     waitForEnter
     where
@@ -499,9 +498,11 @@ riskAssessmentMenu users = do
             let summary = generateFinancialSummary userList
             putStrLn $ "\nRisk Category: " ++ show risk
             putStrLn $ "  Total Users:        " ++ show (totalUsers summary)
-            putStrLn $ "  Avg Income:         " ++ formatCurrency (avgIncome summary)          -- Changed
-            putStrLn $ "  Avg Credit Score:   " ++ show (round $ avgCreditScore summary)       -- Changed
+            putStrLn $ "  Avg Income:         " ++ formatCurrency (avgIncome summary)
+            putStrLn $ "  Avg Credit Score:   " ++ show (round $ avgCreditScore summary)
             putStrLn $ "  Avg DTI Ratio:      " ++ formatPercentage (averageDebtToIncomeRatio userList)
+
+
 -- ============================================================================
 -- 8. EXPORT FILTERED DATA
 -- ============================================================================
@@ -541,15 +542,15 @@ exportMenu users = do
 
 advancedQueriesMenu :: [User] -> IO ()
 advancedQueriesMenu users = do
-    putStrLn "╔════════════════════════════════════════════════════════════╗"
-    putStrLn "║                    ADVANCED QUERIES                        ║"
-    putStrLn "╠════════════════════════════════════════════════════════════╣"
-    putStrLn "║  1. Find Similar Users (by financial profile)              ║"
-    putStrLn "║  2. Users Meeting Savings Goals                            ║"
-    putStrLn "║  3. Best Credit Scores by Region                           ║"
-    putStrLn "║  4. Custom Multi-Filter Query                              ║"
-    putStrLn "║  0. Back to Main Menu                                      ║"
-    putStrLn "╚════════════════════════════════════════════════════════════╝"
+    putStrLn "================================================================"
+    putStrLn "                    ADVANCED QUERIES                            "
+    putStrLn "================================================================"
+    putStrLn "  1. Find Similar Users (by financial profile)                  "
+    putStrLn "  2. Users Meeting Savings Goals                                "
+    putStrLn "  3. Best Credit Scores by Region                               "
+    putStrLn "  4. Custom Multi-Filter Query                                  "
+    putStrLn "  0. Back to Main Menu                                          "
+    putStrLn "================================================================"
     putStr "\nEnter your choice: "
     hFlush stdout
     
@@ -585,9 +586,9 @@ findSimilarUsersQuery users = do
 savingsGoalQuery :: [User] -> IO ()
 savingsGoalQuery users = do
     let meetingGoals = filter meetsSavingsGoal users
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     putStrLn "            USERS MEETING SAVINGS GOALS (20% of income)"
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     putStrLn $ "Total: " ++ show (length meetingGoals) ++ " users"
     displayUsers meetingGoals
     waitForEnter
@@ -595,9 +596,9 @@ savingsGoalQuery users = do
 bestCreditByRegionQuery :: [User] -> IO ()
 bestCreditByRegionQuery users = do
     let grouped = groupByRegion users
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     putStrLn "              BEST CREDIT SCORES BY REGION"
-    putStrLn "═══════════════════════════════════════════════════════════════"
+    putStrLn "================================================================"
     mapM_ displayBestCredit grouped
     waitForEnter
     where
